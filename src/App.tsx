@@ -1,34 +1,43 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
 import './App.css'
+import ImageReader from './components/ImageReader'
+import ImageUrlInput from './components/ImageUrlInput'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [currentImageUrl, setCurrentImageUrl] = useState('https://picsum.photos/800/600')
+  const [imageTitle, setImageTitle] = useState('Image aléatoire')
+
+  const handleImageUrlChange = (url: string) => {
+    setCurrentImageUrl(url)
+    // Générer un titre basé sur l'URL
+    const urlParts = url.split('/')
+    const fileName = urlParts[urlParts.length - 1] || 'Image'
+    setImageTitle(fileName.split('?')[0] || 'Image')
+  }
 
   return (
-    <>
-      <div>
-        <a href="https://vitejs.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR voila
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    <div className="app">
+      <header className="app-header">
+        <h1>📖 Liseuse d'Images</h1>
+        <p>Récupérez et visualisez des images depuis n'importe quelle URL</p>
+      </header>
+
+      <main className="app-main">
+        <ImageUrlInput 
+          onImageUrlChange={handleImageUrlChange}
+          currentUrl={currentImageUrl}
+        />
+        
+        <ImageReader 
+          imageUrl={currentImageUrl}
+          title={imageTitle}
+        />
+      </main>
+
+      <footer className="app-footer">
+        <p>✨ Liseuse d'Images - Récupération d'images depuis des sites externes</p>
+      </footer>
+    </div>
   )
 }
 
